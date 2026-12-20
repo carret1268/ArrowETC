@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")
 from arrowetc import ArrowETC
 
 
-def main():
+def main() -> None:
     base_path = Path(__file__).resolve().parent.parent / "resources"
 
     # basic arrow with head
@@ -44,21 +44,21 @@ def main():
     )
     arrow.save_arrow(base_path / "basic_bezier_with_head.png")
 
-    # crazier bezier (bezier_n too low, skews arrowhead)
+    # crazier bezier (n_bezier too low, skews arrowhead)
     path = [(0, 0), (4, -5), (8, 2), (16, -8)]
     arrow = ArrowETC(
         path, arrow_width=1, arrow_head=True, bezier=True, ec="white", fc="cyan"
     )
     arrow.save_arrow(base_path / "crazier_bezier_with_head-low_n.png")
 
-    # crazier bezier (bezier_n now appropritate value)
+    # crazier bezier (n_bezier now appropriate value)
     path = [(0, 0), (4, -5), (8, 2), (14, -8)]
     arrow = ArrowETC(
         path,
         arrow_width=1,
         arrow_head=True,
         bezier=True,
-        bezier_n=800,
+        n_bezier=800,
         ec="white",
         fc="cyan",
     )

@@ -54,10 +54,20 @@ from typing import cast
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.axes import Axes
+from matplotlib.figure import Figure
+from matplotlib.text import Text
+from pathlib import Path
 from numpy.typing import NDArray
 from scipy.interpolate import splev, splprep
+from typing import Literal, TypeAlias, Sequence
 
-FloatLike = float | np.float64
+
+FloatLike: TypeAlias = float | np.float64
+Point: TypeAlias = tuple[FloatLike, FloatLike]
+HorizontalAlignment: TypeAlias = Literal["left", "center", "right"]
+VerticalAlignment: TypeAlias = Literal[
+    "top", "center", "bottom", "baseline", "center_baseline"
+]
 
 
 class ArrowETC:
@@ -126,7 +136,7 @@ class ArrowETC:
 
     def __init__(
         self,
-        path: list[tuple[FloatLike, FloatLike]],
+        path: Sequence[Point],
         arrow_width: FloatLike,
         arrow_head: bool = True,
         ec: str = "grey",
@@ -474,7 +484,7 @@ class ArrowETC:
         t = np.linalg.solve(mat, B - A)[0]
         return A + t * dA
 
-    def _get_angles(self, path: list[tuple[FloatLike, FloatLike]]) -> list[FloatLike]:
+    def _get_angles(self, path: Sequence[Point]) -> list[FloatLike]:
         """
         Calculate angles each segment makes with the positive x-axis,
         allowing arbitrary directions.
@@ -559,7 +569,7 @@ class ArrowETC:
 
     def save_arrow(
         self,
-        name: str = "./arrow.png",
+        name: Path | str = "./arrow.png",
     ) -> None:
         """
         Display the arrow using matplotlib.

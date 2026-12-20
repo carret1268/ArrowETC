@@ -4,25 +4,46 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.axes import Axes
+from matplotlib.figure import Figure
+from matplotlib.text import Text
+from matplotlib.transforms import Bbox
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
-from arrowetc import ArrowETC
+
+from arrowetc import ArrowETC, FloatLike, HorizontalAlignment, VerticalAlignment
 
 
-def get_bbox_center_bottom(fig, ax, text, vertical_offset=0.07):
+def get_bbox_center_bottom(
+    fig: Figure,
+    ax: Axes,
+    text: Text,
+    vertical_offset: FloatLike = 0.07,
+) -> tuple[FloatLike, FloatLike, Bbox]:
     """
     Get the center-bottom coordinate of the text's bounding box,
     with optional vertical offset downwards.
     """
     fig.canvas.draw()
-    bbox = text.get_window_extent(renderer=fig.canvas.get_renderer())
+
+    bbox = text.get_window_extent()
     bbox_data = bbox.transformed(ax.transData.inverted())
+
     x_center = (bbox_data.x0 + bbox_data.x1) / 2
     y_bottom = bbox_data.ymin - vertical_offset
+
     return x_center, y_bottom, bbox_data
 
 
-def add_annotation(ax, x, y, text_str, fontsize=10, ha="left", va="center"):
+def add_annotation(
+    ax: Axes,
+    x: FloatLike,
+    y: FloatLike,
+    text_str: str,
+    fontsize: int = 10,
+    ha: HorizontalAlignment = "left",
+    va: VerticalAlignment = "center",
+) -> Text:
     """
     Add an annotation text box to the axes.
     """
@@ -37,7 +58,7 @@ def add_annotation(ax, x, y, text_str, fontsize=10, ha="left", va="center"):
     )
 
 
-def main():
+def main() -> None:
     base_path = Path(__file__).resolve().parent.parent / "resources"
 
     # plot sparse sample data
@@ -121,7 +142,7 @@ def main():
         fc="orange",
         ec="black",
         bezier=True,
-        bezier_n=800,
+        n_bezier=800,
     )
     ax = arrow4.draw_to_ax(ax)
 
