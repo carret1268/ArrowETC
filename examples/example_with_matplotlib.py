@@ -1,6 +1,6 @@
-from pathlib import Path
 import os
 import sys
+from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -31,7 +31,7 @@ def add_annotation(ax, x, y, text_str, fontsize=10, ha="left", va="center"):
         y,
         text_str,
         fontsize=fontsize,
-        bbox=dict(boxstyle="round", fc="white", ec="black"),
+        bbox={"boxstyle": "round", "fc": "white", "ec": "black"},
         horizontalalignment=ha,
         verticalalignment=va,
     )
@@ -59,7 +59,7 @@ def main():
         ha="center",
         va="bottom",
     )
-    x_center1, y_bottom1, bbox1 = get_bbox_center_bottom(fig, ax, text1)
+    x_center1, y_bottom1, _bbox1 = get_bbox_center_bottom(fig, ax, text1)
     arrow1 = ArrowETC(
         path=[(x_center1, y_bottom1), (point_x, point_y + 0.05)],
         fc="magenta",

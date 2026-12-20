@@ -49,15 +49,15 @@ Curved Bezier arrow with head:
 ---
 """
 
-from typing import cast, List, Optional, Tuple, Union
+from typing import cast
 
-from matplotlib.axes import Axes
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.axes import Axes
 from numpy.typing import NDArray
-from scipy.interpolate import splprep, splev
+from scipy.interpolate import splev, splprep
 
-FloatLike = Union[float, np.float64]
+FloatLike = float | np.float64
 
 
 class ArrowETC:
@@ -126,7 +126,7 @@ class ArrowETC:
 
     def __init__(
         self,
-        path: List[Tuple[FloatLike, FloatLike]],
+        path: list[tuple[FloatLike, FloatLike]],
         arrow_width: FloatLike,
         arrow_head: bool = True,
         ec: str = "grey",
@@ -429,7 +429,7 @@ class ArrowETC:
         Bx: FloatLike,
         By: FloatLike,
         theta_1: FloatLike,
-        theta_2: Optional[FloatLike],
+        theta_2: FloatLike | None,
     ) -> NDArray[np.float64]:
         """
         Calculate a polygon vertex at a joint between two arbitrary segments,
@@ -474,7 +474,7 @@ class ArrowETC:
         t = np.linalg.solve(mat, B - A)[0]
         return A + t * dA
 
-    def _get_angles(self, path: List[Tuple[FloatLike, FloatLike]]) -> List[FloatLike]:
+    def _get_angles(self, path: list[tuple[FloatLike, FloatLike]]) -> list[FloatLike]:
         """
         Calculate angles each segment makes with the positive x-axis,
         allowing arbitrary directions.
@@ -499,7 +499,7 @@ class ArrowETC:
 
         return angles
 
-    def _get_segment_length(self) -> List[FloatLike]:
+    def _get_segment_length(self) -> list[FloatLike]:
         """
         Compute the Euclidean length of each arrow segment.
 
@@ -575,7 +575,7 @@ class ArrowETC:
         x = self.x_vertices
         y = self.y_vertices
         # generate figure and axis to put boxes in
-        fig, ax = plt.subplots(figsize=(5, 5), frameon=True, facecolor="black")
+        _fig, ax = plt.subplots(figsize=(5, 5), frameon=True, facecolor="black")
         ax.axis("off")
         ax.set_aspect("equal")
         # set axis bounds
