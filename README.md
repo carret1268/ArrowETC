@@ -91,13 +91,7 @@ Draws a straight vertical arrow with an arrowhead at the tip. This demonstrates 
 
 ```python
 path = [(0, 0), (0, 4)]
-arrow = ArrowETC(
-    path, 
-    arrow_width=0.5, 
-    arrow_head=True, 
-    ec="white", 
-    fc="cyan"
-)
+arrow = ArrowETC(path, arrow_width=0.5, arrow_head=True, ec="white", fc="cyan")
 arrow.save_arrow(base_path / "basic_arrow_with_head.png")
 ```
 <div align="center">
@@ -110,14 +104,7 @@ Draws an arrow that bends twice -- showcasing ArrowETC’s support for arbitrari
 
 ```python
 path = [(0, 0), (0, 4), (5, 4), (5, 0)]
-arrow = ArrowETC(
-    path, 
-    arrow_width=0.5, 
-    arrow_head=True, 
-    ec="white", 
-    fc="magenta", 
-    lw=2
-)
+arrow = ArrowETC(path, arrow_width=0.5, arrow_head=True, ec="white", fc="magenta", lw=2)
 arrow.save_arrow(base_path / "multi_segment_arrow_with_head.png")
 ```
 <div align="center">
@@ -130,13 +117,7 @@ Illustrates how ArrowETC handles obtuse bends smoothly with obtuse corners.
 
 ```python
 path = [(0, 0), (4, 0), (8, 2)]
-arrow = ArrowETC(
-    path, 
-    arrow_width=0.5, 
-    arrow_head=True, 
-    ec="white", 
-    fc="orange"
-)
+arrow = ArrowETC(path, arrow_width=0.5, arrow_head=True, ec="white", fc="orange")
 arrow.save_arrow(base_path / "obtuse_arrow_with_head.png")
 ```
 
@@ -150,13 +131,7 @@ Shows an arrow with an acute angle, where the shaft sharply turns -- highlightin
 
 ```python
 path = [(0, 0), (4, 0), (1, 4)]
-arrow = ArrowETC(
-    path, 
-    arrow_width=0.5, 
-    arrow_head=True, 
-    ec="white", 
-    fc="cyan"
-)
+arrow = ArrowETC(path, arrow_width=0.5, arrow_head=True, ec="white", fc="cyan")
 arrow.save_arrow(base_path / "acute_arrow_with_head.png")
 ```
 
@@ -170,13 +145,7 @@ Shows how the ArrowETC object can handle more complicated paths.
 
 ```python
 path = [(0, 0), (1, 2), (2, -1), (4, -2), (5, 0), (7, 0)]
-arrow = ArrowETC(
-    path, 
-    arrow_head=True, 
-    arrow_width=0.2, 
-    ec="white", 
-    fc="cyan"
-)
+arrow = ArrowETC(path, arrow_head=True, arrow_width=0.2, ec="white", fc="cyan")
 arrow.save_arrow(base_path / "many_segments_with_head.png")
 ```
 
@@ -190,13 +159,7 @@ Creates a segmented rectangular “pipe” without an arrowhead, useful for proc
 
 ```python
 path = [(0, 0), (0, -10), (10, -10), (10, 0)]
-arrow = ArrowETC(
-    path, 
-    arrow_width=1, 
-    arrow_head=False, 
-    ec="white", 
-    fc="cyan"
-)
+arrow = ArrowETC(path, arrow_width=1, arrow_head=False, ec="white", fc="cyan")
 arrow.save_arrow(base_path / "multi_segment_no_head.png")
 ```
 
@@ -211,12 +174,7 @@ Uses a smooth Bezier curve instead of straight segments.
 ```python
 path = [(0, 0), (4, 0), (8, 2)]
 arrow = ArrowETC(
-    path, 
-    arrow_width=0.5, 
-    arrow_head=True, 
-    bezier=True, 
-    ec="white", 
-    fc="orange"
+    path, arrow_width=0.5, arrow_head=True, bezier=True, ec="white", fc="orange"
 )
 arrow.save_arrow(base_path / "basic_bezier_with_head.png")
 ```
@@ -232,12 +190,7 @@ arrow.save_arrow(base_path / "basic_bezier_with_head.png")
 ```python
 path = [(0, 0), (4, -5), (8, 2), (16, -8)]
 arrow = ArrowETC(
-    path, 
-    arrow_width=1, 
-    arrow_head=True, 
-    bezier=True, 
-    ec="white", 
-    fc="cyan"
+    path, arrow_width=1, arrow_head=True, bezier=True, ec="white", fc="cyan"
 )
 arrow.save_arrow(base_path / "crazier_bezier_with_head-low_n.png")
 ```

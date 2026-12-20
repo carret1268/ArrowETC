@@ -7,3 +7,4 @@ docs/_build/
 .coverage
 .ruff_cache
 .mypy_cache
+.venv
