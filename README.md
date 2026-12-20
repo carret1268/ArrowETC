@@ -241,4 +241,7 @@ See the [.github/workflows/](https://github.com/carret1268/ArrowETC/tree/main/.g
 
 ## License
 
-This project is licensed under a CC0 License. See LICENSE file for details.
+This project is licensed under the
+[MIT License](https://github.com/carret1268/ArrowETC/blob/main/LICENSE).
+
+Copyright © 2026 E. Tyler Carr for new contributions.
