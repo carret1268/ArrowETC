@@ -49,18 +49,15 @@ Curved Bezier arrow with head:
 ---
 """
 
-from typing import cast
+from collections.abc import Sequence
+from pathlib import Path
+from typing import Literal, TypeAlias, cast
 
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.axes import Axes
-from matplotlib.figure import Figure
-from matplotlib.text import Text
-from pathlib import Path
 from numpy.typing import NDArray
 from scipy.interpolate import splev, splprep
-from typing import Literal, TypeAlias, Sequence
-
 
 FloatLike: TypeAlias = float | np.float64
 Point: TypeAlias = tuple[FloatLike, FloatLike]
